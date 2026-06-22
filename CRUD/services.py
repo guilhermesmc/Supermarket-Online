@@ -9,7 +9,6 @@ database = os.getenv("database")
 user = os.getenv("user")
 password = os.getenv("password")
 
-    # MAS NÃO SOBE ELE PRO REPO, adiciona ele no .gitignore
 try:
     my_pool = pool.ThreadedConnectionPool(
                 minconn=1,
@@ -36,13 +35,6 @@ def put_connection(connection):
 
 conn = get_connection()
 cursor = conn.cursor()
-
-password = "72762074"
-#values = {
-#    "nome": "icaro",
-#    "email": "pingaro@gmail.com",
-#    "password": f"{bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')}"
-# }
 
 def insert(table_name: str, values: dict):
     cursor = None
