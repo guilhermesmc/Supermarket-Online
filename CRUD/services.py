@@ -1,14 +1,16 @@
-import psycopg2, bcrypt, os
+import psycopg2, os
 from dotenv import load_dotenv
 from psycopg2 import OperationalError, pool
 
+#carrega as informações na .env
 load_dotenv()
-
+# Resgata as informações do .env e guarda nas variáveis de suas respectivas funções 
 host = os.getenv("host")
 database = os.getenv("database")
 user = os.getenv("user")
 password = os.getenv("password")
 
+#cria uma pool de conexão
 try:
     my_pool = pool.ThreadedConnectionPool(
                 minconn=1,
@@ -24,11 +26,13 @@ except OperationalError as e:
     print(e)
     my_pool = None
 
+#função para pegar uma conexão da pool
 def get_connection():
     if my_pool is None:
         raise Exception("O pool de conexões nao foi inicializado!")
     return my_pool.getconn()
 
+#devolve a conexão para a pool
 def put_connection(connection):
     if my_pool and connection:
         my_pool.putconn(connection)
@@ -36,8 +40,10 @@ def put_connection(connection):
 conn = get_connection()
 cursor = conn.cursor()
 
+#Função create do CRUD
 def insert(table_name: str, values: dict):
     cursor = None
+
     if not conn.closed:
         try:
             cursor = conn.cursor()
@@ -65,20 +71,34 @@ def insert(table_name: str, values: dict):
     except Exception as e:
         print(e)
 
-def read(nome_coluna, tabela):
+#Função Read do CRUD
+def read(parameter, tabela, filtro, dado):
+    cursor = None
+    conn = None
+
+    if conn is None:
+        conn = get_connection()
+    if not conn.closed:
+        try:
+            cursor = conn.cursor()
+        except Exception as e:
+            raise(e)
+    else:
+        raise ("Conexao fechada!")
     try:
-        operation = f'SELECT {nome_coluna} FROM {tabela}'
-        cursor.execute(operation)
+        operation = f'SELECT {parameter} FROM {tabela} WHERE {filtro} = %s'
+        cursor.execute(operation, (dado,))
 
-        result = cursor.fetchall()
-        print(result)
-
-        cursor.close()
-        put_connection(conn)
-
+        result = cursor.fetchone()
+        
     except psycopg2.errors.UndefinedColumn:
         print("Esta coluna nao foi encontrada!")
 
+    cursor.close()
+    put_connection(conn)
+    return result
+
+#Função Update do CRUD
 def update(tabela, nome_coluna, novo_dado, id):
     operation = f'UPDATE {tabela} SET {nome_coluna} = %s WHERE id = %s'
     cursor.execute(operation, (novo_dado, id))
@@ -92,6 +112,7 @@ def update(tabela, nome_coluna, novo_dado, id):
     conn.commit()
     put_connection(conn)
 
+#função DELETE do CRUD
 def delete(tabela, nome_coluna, novo_dado, numero_delete):
     counter = f'SELECT count({nome_coluna}) FROM {tabela} WHERE {nome_coluna} = %s'
     cursor.execute(counter, (novo_dado,))

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - SuperMarket Online</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>SuperMarket Online</h1>
+            <p>Crie sua conta</p>
+
+            <form action="" method="POST">
+
+                <label for="nome">Nome de usuário</label>
+                <input
+                    type="text"
+                    name="nome"
+                    id="nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Digite seu email"
+                    required
+                >
+
+                <label for="password">Senha</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Crie uma senha"
+                    required
+                >
+
+                <button type="submit">
+                    Registrar
+                </button>
+
+            </form>
+
+            <span>
+                Já possui uma conta?
+                <a href="/auth/login">Entrar</a>
+            </span>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
