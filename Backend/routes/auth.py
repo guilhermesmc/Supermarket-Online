@@ -1,6 +1,6 @@
 from flask import Blueprint, request, redirect, render_template
 from CRUD.services import insert, read
-import psycopg2, bcrypt
+import bcrypt
 
 auth_bp = Blueprint('auth', __name__, template_folder='templates')
 
@@ -10,6 +10,11 @@ def register():
         nome = request.form['nome']
         email = request.form['email']
         password = request.form['password']
+        password_confirm = request.form['password2']
+
+        if password != password_confirm:
+            print("As senhas não são iguais!")
+            return redirect("/auth/register")
 
         salt = bcrypt.gensalt()
         hashed_password = bcrypt.hashpw(password.encode('utf-8'), salt).decode('utf-8')
@@ -19,10 +24,14 @@ def register():
             "email":email,
             "password":hashed_password
         }
-        
-        insert("usuarios", values)
 
-        return redirect("/auth/login")
+        query = insert("usuarios", values)
+    
+        if not query:
+            print("Registro criado com sucesso, redirecionando para tela de login!")
+            return redirect("/auth/login")
+        else:
+            return redirect("/auth/register")
     else:
         return render_template('register.html')
 
@@ -38,7 +47,7 @@ def login():
        }
 
         query = read("password", "usuarios", "email", values['email'])
-        
+
         if query:
             hash_stored = query[0].encode('utf-8')
 
