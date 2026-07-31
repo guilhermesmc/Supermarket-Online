@@ -101,3 +101,73 @@ a{
 a:hover{
     text-decoration:underline;
 }
+
+.product-card{
+    max-width:650px;
+    padding:45px;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(90deg,#58b368,#3b8d4c);
+}
+
+.product-card h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.product-card p{
+    margin-bottom:35px;
+    font-size:16px;
+}
+
+.input-row{
+    display:flex;
+    gap:20px;
+}
+
+.input-group{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.product-card input{
+    background:#fafafa;
+}
+
+.product-card input:hover{
+    border-color:#58b368;
+}
+
+.product-card button{
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    letter-spacing:.4px;
+}
+
+.product-card button::before{
+    content:"+";
+    font-size:20px;
+    font-weight:bold;
+}
+
+@media(max-width:650px){
+
+    .input-row{
+        flex-direction:column;
+        gap:0;
+    }
+
+}
