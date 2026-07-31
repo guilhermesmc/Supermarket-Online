@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
 CREATE TABLE IF NOT EXISTS produtos (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL UNIQUE,
-    preco DECIMAL(10, 2) NOT NULL,
+    preco NUMERIC(10, 2) NOT NULL,
     estoque INT NOT NULL
 );
 

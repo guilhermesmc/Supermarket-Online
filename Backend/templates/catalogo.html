@@ -1,0 +1,20 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo</title>
+</head>
+<body>
+    <h1>Nossos Produtos!</h1>
+
+    <ul>
+        {% for p in produtos %}
+        <li>
+            <strong>{{ p[1] }}</strong> - Preço: R$: {{ p[2] }} <br>
+            <span>Quantidade Disponível: {{ p[3] }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    
+</body>
+</html>

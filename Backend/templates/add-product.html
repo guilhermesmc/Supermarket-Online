@@ -1,0 +1,75 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Produtos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card product-card">
+
+            <h1>Supermarket Online</h1>
+            <p>Cadastre um novo produto no catálogo</p>
+
+            <form action="" method="POST" enctype="multipart/form-data">
+
+                <label for="nome">Nome do Produto</label>
+                <input
+                    type="text"
+                    name="nome"
+                    id="nome"
+                    placeholder="Ex: Arroz Integral 5kg"
+                    required
+                >
+
+                <div class="input-row">
+
+                    <div class="input-group">
+                        <label for="preco">Preço</label>
+                        <input
+                            type="number"
+                            name="preco"
+                            id="preco"
+                            step="any"
+                            placeholder="0,00"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="estoque">Estoque</label>
+                        <input
+                            type="number"
+                            name="estoque"
+                            id="estoque"
+                            placeholder="Quantidade"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="imagem">Imagem</label>
+                        <input
+                        type="file"
+                        name="imagem"
+                        id="imagem"
+                        accept="image/*">
+                    </div>
+                    
+                </div>
+
+                <button type="submit">
+                    Adicionar Produto
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
