@@ -9,7 +9,9 @@ CREATE TABLE IF NOT EXISTS produtos (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(150) NOT NULL UNIQUE,
     preco NUMERIC(10, 2) NOT NULL,
-    estoque INT NOT NULL
+    estoque INT NOT NULL,
+    image_name VARCHAR(255),
+    marca VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS pedidos (

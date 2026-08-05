@@ -11,7 +11,7 @@
 
         <div class="card product-card">
 
-            <h1>Supermarket Online</h1>
+            <h1>Painel do Catálogo</h1>
             <p>Cadastre um novo produto no catálogo</p>
 
             <form action="" method="POST" enctype="multipart/form-data">
@@ -22,6 +22,14 @@
                     name="nome"
                     id="nome"
                     placeholder="Ex: Arroz Integral 5kg"
+                    required
+                >
+                <label for="marca">Marca do Produto</label>
+                <input
+                    type="text"
+                    name="marca"
+                    id="marca"
+                    placeholder="Marca"
                     required
                 >
 
@@ -70,6 +78,10 @@
         </div>
 
     </div>
+
+    <form action="/catalogo">
+        <button type="submit" class="back-button">&#8592; Voltar</button>
+    </form>
 
 </body>
 </html>

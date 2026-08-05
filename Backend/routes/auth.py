@@ -46,10 +46,10 @@ def login():
             "password": password
        }
 
-        query = read("password", "usuarios", "email", values['email'])[0]
+        query = read("password", "usuarios", "email", values['email'])
         
         if query:
-            hash_stored = query[0].encode('utf-8')
+            hash_stored = query[0][0].encode('utf-8')
             
             if bcrypt.checkpw(values['password'].encode('utf-8'), hash_stored):
                 print("Usuario autenticado com sucesso! redirecionando para a home page.")
