@@ -130,8 +130,8 @@ a:hover{
 }
 
 .input-row{
-    display:flex;
-    gap:20px;
+    display:grid;
+    gap: 10px;
 }
 
 .input-group{
@@ -170,4 +170,20 @@ a:hover{
         gap:0;
     }
 
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: sans-serif;
+}
+
+.back-button:hover {
+    background-color: #424242;
 }

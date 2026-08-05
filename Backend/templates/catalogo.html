@@ -2,19 +2,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo</title>
+    <title>Catálogo de Produtos</title>
+    <style>
+    /* Configurações básicas de fonte e fundo */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 40px;
+    }
+
+    /* Grid que organiza os cards dinamicamente conforme o tamanho da tela */
+    .catalogo-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Estilização individual de cada Card */
+    .card-produto {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden; /* Garante que a imagem não saia das bordas arredondadas */
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Efeito flutuante ao passar o mouse */
+    .card-produto:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Container da Imagem */
+    .card-foto {
+        width: 100%;
+        height: 200px;
+        background-color: #eaeaea;
+        overflow: hidden;
+    }
+
+    /* Força a imagem a cobrir o espaço sem distorcer */
+    .card-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Espaçamento dos textos internos do card */
+    .card-conteudo {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1; /* Empurra o conteúdo para ocupar o espaço restante */
+    }
+
+    /* Título do Produto */
+    .card-conteudo h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.2rem;
+        color: #2c3e50;
+    }
+
+    /* Preço em destaque */
+    .card-conteudo .preco {
+        margin: 0 0 15px 0;
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #27ae60; /* Verde para o preço */
+    }
+
+    /* Quantidade disponível */
+    .card-conteudo .quantidade {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        background-color: #f8f9fa;
+        padding: 5px 10px;
+        border-radius: 20px;
+        align-self: flex-start; /* Ajusta a largura ao tamanho do texto */
+    }
+
+    /* Mensagem caso não tenha produtos */
+    .sem-produtos {
+        grid-column: 1 / -1;
+        text-align: center;
+        color: #7f8c8d;
+        font-size: 1.1rem;
+
+    }
+
+    .add-button {
+        background-color: #10b981;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    .add-button:hover {
+        background-color: #059669;
+    }
+
+    .add-button:active {
+        transform: scale(0.98);
+    }
+    .container {
+        display: flex;
+        justify-content: flex-end;
+    }
+</style>
+
 </head>
+
 <body>
     <h1>Nossos Produtos!</h1>
 
-    <ul>
-        {% for p in produtos %}
-        <li>
-            <strong>{{ p[1] }}</strong> - Preço: R$: {{ p[2] }} <br>
-            <span>Quantidade Disponível: {{ p[3] }}</span>
-        </li>
-        {% endfor %}
-    </ul>
+    <div class="container">
+        <form action="/catalogo/add-product">
+            <button type="submit" class="add-button">+ Adicionar Produto</button>
+        </form>
+    </div>
     
+    <div class="catalogo-container">
+        {% for p in produtos %}
+        <div class="card-produto">
+    
+            
+            <div class="card-foto">
+               <img src="{{ url_for('static', filename='uploads/' + p[4]) }}" alt="{{ p[1] }}">
+            </div>
+           
+            <div class="card-conteudo">
+                <h3>{{ p[1] }} - {{ p[5] }}</h3>
+                <p class="preco">R$ {{ p[2] }}</p>
+                <span class="quantidade">Disponível: {{ p[3] }}</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="sem-produtos">Nenhum produto cadastrado no momento.</p>
+        {% endfor %}
+    </div>
 </body>
 </html>

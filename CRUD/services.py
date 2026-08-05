@@ -89,7 +89,6 @@ def read(parameter, tabela, filtro, dado):
         operation = f'SELECT {parameter} FROM {tabela} WHERE {filtro} = %s'
         cursor.execute(operation, (dado,))
 
-        get_row = cursor.fetchone()
         get_all = cursor.fetchall()
         
     except psycopg2.errors.UndefinedColumn:
@@ -97,7 +96,8 @@ def read(parameter, tabela, filtro, dado):
 
     cursor.close()
     put_connection(conn)
-    return get_row, get_all
+
+    return get_all
 #Função Update do CRUD
 def update(tabela, nome_coluna, novo_dado, id):
     operation = f'UPDATE {tabela} SET {nome_coluna} = %s WHERE id = %s'
